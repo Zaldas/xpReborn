@@ -171,7 +171,8 @@ function M.draw(xrSettings, state, cb)
     end
 
     local n = uiTheme.push()
-    imgui.SetNextWindowSize({ WINDOW_WIDTH, 0 }, ImGuiCond_Always)
+    -- Minimum width only: wider fonts need the window to grow to its labels.
+    imgui.SetNextWindowSizeConstraints({ WINDOW_WIDTH, 0 }, { 9999, 9999 })
 
     local winOpen = { true }
     local ok, err = true, nil
